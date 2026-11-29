@@ -1,0 +1,342 @@
+{
+  "H-000024": {
+    "current": 45,
+    "previous": 46,
+    "total": 498
+  },
+  "H-000144": {
+    "current": 144,
+    "previous": 144,
+    "total": 226
+  },
+  "H-000972": {
+    "current": 108,
+    "previous": 99,
+    "total": 197
+  },
+  "H-002039": {
+    "current": 99,
+    "previous": 91,
+    "total": 164
+  },
+  "H-002746": {
+    "current": 1414,
+    "previous": 1434,
+    "total": 1473
+  },
+  "H-002981": {
+    "current": 110,
+    "previous": 106,
+    "total": 164
+  },
+  "H-003082": {
+    "current": 77,
+    "previous": 68,
+    "total": 164
+  },
+  "H-003183": {
+    "current": 68,
+    "previous": 66,
+    "total": 236
+  },
+  "H-004166": {
+    "current": 102,
+    "previous": 104,
+    "total": 285
+  },
+  "H-004340": {
+    "current": 343,
+    "previous": 347,
+    "total": 434
+  },
+  "H-004392": {
+    "current": 602,
+    "previous": 587,
+    "total": 989
+  },
+  "H-004588": {
+    "current": 23,
+    "previous": 23,
+    "total": 28
+  },
+  "H-004849": {
+    "current": 25,
+    "previous": 24,
+    "total": 75
+  },
+  "H-005455": {
+    "current": 668,
+    "previous": 654,
+    "total": 1473
+  },
+  "H-006506": {
+    "current": 133,
+    "previous": 106,
+    "total": 236
+  },
+  "H-006612": {
+    "current": 90,
+    "previous": 84,
+    "total": 164
+  },
+  "H-006844": {
+    "current": 24,
+    "previous": 30,
+    "total": 197
+  },
+  "H-006926": {
+    "current": 35,
+    "previous": 30,
+    "total": 498
+  },
+  "H-006999": {
+    "current": 98,
+    "previous": 98,
+    "total": 118
+  },
+  "H-007043": {
+    "current": 410,
+    "previous": 380,
+    "total": 989
+  },
+  "H-007843": {
+    "current": 158,
+    "previous": 160,
+    "total": 434
+  },
+  "H-009116": {
+    "current": 326,
+    "previous": 338,
+    "total": 989
+  },
+  "H-009312": {
+    "current": 33,
+    "previous": 31,
+    "total": 163
+  },
+  "H-009731": {
+    "current": 242,
+    "previous": 242,
+    "total": 285
+  },
+  "H-009860": {
+    "current": 220,
+    "previous": 219,
+    "total": 226
+  },
+  "H-009910": {
+    "current": 342,
+    "previous": 341,
+    "total": 1473
+  },
+  "H-010658": {
+    "current": 1020,
+    "previous": 1020,
+    "total": 1473
+  },
+  "H-010869": {
+    "current": 270,
+    "previous": 272,
+    "total": 1473
+  },
+  "H-011350": {
+    "current": 1177,
+    "previous": 1155,
+    "total": 1473
+  },
+  "H-011552": {
+    "current": 239,
+    "previous": 237,
+    "total": 287
+  },
+  "H-011636": {
+    "current": 454,
+    "previous": 429,
+    "total": 1473
+  },
+  "H-012615": {
+    "current": 310,
+    "previous": 310,
+    "total": 1473
+  },
+  "H-013217": {
+    "current": 138,
+    "previous": 137,
+    "total": 285
+  },
+  "H-013365": {
+    "current": 112,
+    "previous": 104,
+    "total": 236
+  },
+  "H-013584": {
+    "current": 44,
+    "previous": 43,
+    "total": 72
+  },
+  "H-014469": {
+    "current": 42,
+    "previous": 42,
+    "total": 61
+  },
+  "H-014788": {
+    "current": 490,
+    "previous": 520,
+    "total": 989
+  },
+  "H-015534": {
+    "current": 204,
+    "previous": 190,
+    "total": 498
+  },
+  "H-015941": {
+    "current": 10,
+    "previous": 10,
+    "total": 36
+  },
+  "H-016025": {
+    "current": 389,
+    "previous": 387,
+    "total": 1473
+  },
+  "H-016933": {
+    "current": 67,
+    "previous": 73,
+    "total": 164
+  },
+  "H-017119": {
+    "current": 77,
+    "previous": 64,
+    "total": 197
+  },
+  "H-017166": {
+    "current": 46,
+    "previous": 34,
+    "total": 83
+  },
+  "H-017657": {
+    "current": 58,
+    "previous": 58,
+    "total": 311
+  },
+  "H-018046": {
+    "current": 150,
+    "previous": 135,
+    "total": 236
+  },
+  "H-018573": {
+    "current": 123,
+    "previous": 94,
+    "total": 236
+  },
+  "H-018587": {
+    "current": 90,
+    "previous": 87,
+    "total": 312
+  },
+  "H-018839": {
+    "current": 185,
+    "previous": 175,
+    "total": 236
+  },
+  "H-019416": {
+    "current": 193,
+    "previous": 195,
+    "total": 226
+  },
+  "H-019639": {
+    "current": 27,
+    "previous": 27,
+    "total": 28
+  },
+  "H-020264": {
+    "current": 451,
+    "previous": 450,
+    "total": 498
+  },
+  "H-020331": {
+    "current": 89,
+    "previous": 72,
+    "total": 287
+  },
+  "H-021101": {
+    "current": 63,
+    "previous": 61,
+    "total": 312
+  },
+  "H-021706": {
+    "current": 125,
+    "previous": 117,
+    "total": 311
+  },
+  "H-021884": {
+    "current": 56,
+    "previous": 61,
+    "total": 163
+  },
+  "H-022361": {
+    "current": 96,
+    "previous": 99,
+    "total": 312
+  },
+  "H-022622": {
+    "current": 109,
+    "previous": 114,
+    "total": 434
+  },
+  "H-022765": {
+    "current": 6,
+    "previous": 6,
+    "total": 164
+  },
+  "H-023032": {
+    "current": 98,
+    "previous": 97,
+    "total": 312
+  },
+  "H-023042": {
+    "current": 81,
+    "previous": 81,
+    "total": 989
+  },
+  "H-023045": {
+    "current": 411,
+    "previous": 415,
+    "total": 1473
+  },
+  "H-023053": {
+    "current": 17,
+    "previous": 18,
+    "total": 434
+  },
+  "H-023594": {
+    "current": 1085,
+    "previous": 1123,
+    "total": 1473
+  },
+  "H-023983": {
+    "current": 3,
+    "previous": 3,
+    "total": 163
+  },
+  "H-024658": {
+    "current": 103,
+    "previous": 95,
+    "total": 312
+  },
+  "H-024906": {
+    "current": 286,
+    "previous": 286,
+    "total": 434
+  },
+  "H-025570": {
+    "current": 76,
+    "previous": 76,
+    "total": 87
+  },
+  "H-025886": {
+    "current": 35,
+    "previous": 43,
+    "total": 118
+  }
+}

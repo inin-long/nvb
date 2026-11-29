@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#182342">
+<title>新品买手台</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%231358cb' d='M4 24l9-9 4 4-9 9a2.8 2.8 0 0 1-4-4zm10 4L29 13v7l-11 11a2.8 2.8 0 0 1-4-3zm5-12 9-9 4 4-9 9z'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="glass-scene" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+  <symbol id="i-price" viewBox="0 0 24 24"><path d="M4 19h16M7 15v-4m5 4V5m5 10V8"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-quality" viewBox="0 0 24 24"><path d="m3 15 12-12 6 6L9 21l-6-6Zm9-9 2 2m-5 1 2 2m-5 1 2 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Zm-3 9 2 2 4-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m4 17 6-6 4 3 6-7m-5 0h5v5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 18V6h7l2 2h9v10H3Zm9-7v4m-2-2h4"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="m8 4-5 3 2 5 3-1v9h8v-9l3 1 2-5-5-3c-2 3-6 3-8 0Z"/></symbol>
+  <symbol id="i-toy" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h.01m4 3h.01m4 3h.01"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7m-16-1v10h14V10m-9 10v-5h4v5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4v10l-8 4-8-4V7Zm0 0 8 4 8-4m-8 4v10"/></symbol>
+</svg>
+<header class="mast shell">
+  <div class="bar-inner lg lg-regular lg-bar" data-glass="bar" data-frost=".4" data-tint=".30" data-grow="0" data-squash="0">
+    <div class="brand">
+      <svg class="mark" width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M4 24l9-9 4 4-9 9a2.8 2.8 0 0 1-4-4zm10 4L29 13v7l-11 11a2.8 2.8 0 0 1-4-3zm5-12 9-9 4 4-9 9z"/></svg>
+      <h1>新品买手台</h1>
+    </div>
+    <span class="run-tag">历史回放</span>
+    <div class="progress" aria-label="已处理商品数"><span id="progress-value"></span><span class="progress-track" aria-hidden="true"><i id="progress-fill"></i></span></div>
+    <a class="export lg lg-clear lg-control" data-glass="button" data-tint=".42" data-grow=".04" href="/api/export" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>导出记录</a>
+  </div>
+</header>
+<main class="shell">
+  <p id="notice" class="notice" role="status"></p>
+  <p id="saved" class="sr" role="status"></p>
+  <div class="desk" id="desk" data-mobile="list">
+    <section class="batch lg lg-regular lg-surface" data-glass="card" data-frost=".79" data-tint=".39" aria-labelledby="queue-heading">
+      <div class="tools">
+        <div class="pane-title"><h2 id="queue-heading">新品队列</h2><span id="list-info"></span></div>
+        <div class="rank-filters">
+          <select id="batch-filter" aria-label="上架批次"><option>B05</option><option>B04</option></select>
+          <select id="category" aria-label="店铺主营类目"><option value="">全部类目</option></select>
+          <select id="queue-market" aria-label="目标市场"><option>美国</option></select>
+        </div>
+        <label class="search"><span class="sr">查商品或编号</span><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="search" placeholder="查商品或编号"></label>
+        <div class="filters" id="filters" aria-label="按状态筛选"></div>
+      </div>
+      <div class="queue-list" id="queue-list"></div>
+    </section>
+    <section class="inspector lg lg-regular lg-surface" data-glass="card" data-frost=".82" data-tint=".46" id="inspector" aria-label="商品处理">
+      <p id="empty-detail" class="empty">请选择商品</p>
+      <article id="sheet" hidden aria-labelledby="title">
+        <button id="back-to-list" type="button"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>队列</button>
+        <div class="product">
+          <div class="product-art"><svg class="ico" aria-hidden="true"><use id="product-glyph" href="#i-box"/></svg></div>
+          <div>
+            <p class="case-id" id="item-id"></p>
+            <h2 id="title" tabindex="-1"></h2>
+            <p class="case-context" id="context"></p>
+          </div>
+        </div>
+        <div class="rankline" aria-label="组内曝光排序">
+          <span>曝光排序</span><strong id="rank-now"></strong><span id="rank-move"></span><span class="rank-zone" id="rank-zone"></span>
+        </div>
+        <section class="decision lg lg-tinted lg-surface" id="decision" data-glass="card" data-frost=".65" data-tint=".68" aria-label="选品建议">
+          <div class="decision-main">
+            <div class="decision-title"><span class="decision-mark"><svg class="ico" aria-hidden="true"><use id="decision-glyph" href="#i-check"/></svg></span><h3 id="recommendation"></h3></div>
+            <p id="decision-note" hidden></p>
+            <div class="metrics">
+              <div id="score-figure" hidden>
+                <div class="metric-label">模型动作分 <strong id="score-value"></strong></div>
+                <div class="score-track" aria-hidden="true"><span id="score-fill"></span><b></b></div>
+                <p class="caption">放行阈值 0.500</p>
+              </div>
+              <p class="metric-label">S/A 概率 <strong id="probability"></strong></p>
+            </div>
+          </div>
+          <div class="foot">
+            <div id="locked-links" hidden><details><summary>历史审核</summary><dl class="facts" id="history"></dl></details><a id="session-export" download>导出本次证据链</a></div>
+            <button type="button" id="primary" class="primary lg lg-tinted lg-control"><span id="primary-text"></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button id="manual-toggle" class="subtle" aria-expanded="false" aria-controls="manual">自行判断</button>
+            <button id="copy" class="subtle" hidden>复制补件清单</button>
+          </div>
+        </section>
+  <details id="quality" class="quality" hidden>
+    <summary>录入检测结果</summary>
+    <form id="recheck">
+      <h3 id="quality-title">洗后尺寸变化率</h3>
+      <label><span>共同测试方法</span><input name="method" maxlength="120" required></label>
+      <div class="measurements">
+        <label><span>本款变化率（%）</span><input name="own_change_pct" type="number" step="any" min="-100" required></label>
+        <label><span>对照款变化率（%）</span><input name="peer_change_pct" type="number" step="any" min="-100" required></label>
+        <label><span>本款报告编号或页码</span><input name="own_report" maxlength="120" required></label>
+        <label><span>对照款报告编号或页码</span><input name="peer_report" maxlength="120" required></label>
+      </div>
+      <label class="checkbox"><input name="same_spec_and_method" type="checkbox" required>两份报告的规格和方法相同</label>
+      <label class="checkbox"><input name="accept_strict_quality_condition" type="checkbox" required>仅当本款尺寸变化更小才可放行</label>
+      <button type="submit" class="primary lg lg-tinted lg-control">按检测结果复核</button>
+    </form>
+  </details>
+  <section id="manual" class="manual" hidden><form id="override">
+    <label><span>判断理由</span><textarea name="reason" rows="2" maxlength="600" required></textarea></label>
+    <details id="attribution" hidden>
+      <summary>关联外部证据（选填）</summary>
+      <label><span id="citation-label">采用的证据</span><select id="citation" name="evidence_seq" aria-labelledby="citation-label"></select></label>
+      <label id="without-field" hidden><span id="without-label">没有这条证据时，我会</span><select id="without" name="without_evidence_decision" aria-labelledby="without-label"><option value="">请选择</option><option>放行</option><option>驳回</option><option>待核</option></select></label>
+    </details>
+    <div class="manual-actions"><button class="subtle" type="submit" value="放行">记录放行</button><button class="subtle" type="submit" value="驳回">记录驳回</button></div>
+  </form></section>
+
+        <div id="inline-rail"></div>
+        <section class="assistant" aria-labelledby="assistant-heading">
+          <div class="assistant-top">
+            <div class="assistant-label"><h3 id="assistant-heading">助手</h3><button id="ai-settings" type="button" class="ai-settings">AI 设置</button></div>
+            <details><summary>商品字段</summary><p id="summary"></p><dl class="facts" id="facts"></dl></details>
+          </div>
+          <div id="turns" aria-live="polite"></div>
+          <form id="ask" class="form-line lg lg-clear lg-control" data-glass="bar" data-tint=".70" data-grow="0" data-squash="0">
+            <label class="sr" for="question">追问依据</label><input id="question" maxlength="500" required placeholder="追问依据…" autocomplete="off">
+            <button type="submit" aria-label="发送"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></button>
+          </form>
+        </section>
+      </article>
+    </section>
+    <aside class="rail lg lg-regular lg-surface" id="rail" data-glass="card" data-frost=".79" data-tint=".38" hidden aria-labelledby="rail-heading">
+      <div class="pane-title"><h2 id="rail-heading">查证</h2></div>
+      <div class="questions" id="shortcuts"></div>
+      <p id="evidence-empty" class="caption" hidden>本次复核已记录</p>
+    </aside>
+  </div>
+</main>
+<dialog id="ai-dialog" aria-labelledby="ai-title">
+  <form id="ai-form" autocomplete="off">
+    <div class="pane-title"><h2 id="ai-title">可选 AI 接口</h2><button id="ai-close" type="button" class="subtle">关闭</button></div>
+    <label><span>API 地址</span><input name="base_url" type="url" maxlength="500" required placeholder="https://api.openai.com/v1"></label>
+    <label><span>模型</span><input name="model" maxlength="120" required placeholder="gpt-5.4-mini"></label>
+    <label><span>API Key</span><input name="api_key" type="password" autocomplete="new-password" maxlength="512"></label>
+    <p class="caption">保存后，输入的追问会发到此接口。停用可恢复本机模式。</p>
+    <p id="ai-error" role="status"></p>
+    <div class="ai-actions"><button class="primary lg lg-tinted lg-control" type="submit">保存</button><button class="subtle" type="button" id="ai-disable" hidden>停用</button></div>
+  </form>
+</dialog>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let session = null;
+let busy = false;
+let queueItems = [];
+let queue = [];
+let ranks = {};
+const narrow = matchMedia("(max-width: 700px)");
+const inlineRail = matchMedia("(max-width: 1080px)");
+const RANK_CUTOFF = 100;
+function glyph(name, className = "ico") {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", className);
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(svg.namespaceURI, "use");
+  use.setAttribute("href", "#i-" + name);
+  svg.append(use);
+  return svg;
+}
+function positionEvidence() {
+  const target = inlineRail.matches ? $("inline-rail") : $("desk");
+  const rail=$("rail");
+  target.append(rail);
+  if(inlineRail.matches)rail.removeAttribute("data-glass");
+  else rail.dataset.glass="card";
+  document.dispatchEvent(new Event("glasslayoutchange"));
+}
+inlineRail.addEventListener("change", positionEvidence);
+positionEvidence();
+let selectedStatus = "全部";
+function node(tag,text){ const n=document.createElement(tag); if(text!=null)n.textContent=text; return n; }
+async function api(path,data){
+  const response=await fetch(path,data===undefined ? undefined : {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+  const result=await response.json();
+  if(!response.ok) throw new Error(result.error || "请求失败");
+  return result;
+}
+function path(action=""){return "/api/sessions/"+encodeURIComponent(session.id)+action;}
+function notice(text,error=false){ $("notice").textContent=text;$("notice").classList.toggle("error",error); }
+async function run(action){
+  if(busy)return;
+  busy=true;
+  notice("");
+  $("desk").setAttribute("aria-busy","true");
+  const controls=[...document.querySelectorAll("button, input, textarea, select")];
+  for(const control of controls) control.disabled=true;
+  try{await action();}catch(error){notice(error.message,true);}finally{
+    busy=false;
+    $("desk").removeAttribute("aria-busy");
+    for(const control of controls) control.disabled=false;
+  }
+}
+function toggle(frame,trigger,open){$(frame).hidden=!open;$(trigger).setAttribute("aria-expanded",String(open));}
+function replaceFacts(container,items){
+  container.replaceChildren(...items.map(entry=>{
+    const group=node("div");const value=node("dd",entry.value);
+    if(entry.source)value.append(node("small",entry.source));
+    group.append(node("dt",entry.label),value);return group;
+  }));
+}
+const evidenceLabels = {live:"在线检索",snapshot:"已存快照",snapshot_fallback:"在线刷新失败，沿用快照",unavailable:"无适用外部来源"};
+function usableEvidence(turn){
+  return turn.evidence?.status !== "unavailable" && !!turn.evidence?.quote && !!turn.evidence?.url;
+}
+function evidenceProof(evidence){
+  const details=node("details");details.className="proof";
+  details.append(node("summary","原文与检索记录 · "+evidenceLabels[evidence.status]));
+  if(evidence.url){
+    const url=new URL(evidence.url);
+    if(url.protocol==="http:" || url.protocol==="https:"){
+      const link=node("a",evidence.title || evidence.source);
+      link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";details.append(link);
+    }
+  }
+  if(evidence.quote)details.append(node("blockquote",evidence.quote));
+  const fields=node("dl");fields.className="facts";
+  const record=[["查询",evidence.query],["出处",evidence.source],["原文位置",evidence.locator],
+    ["资料日期",evidence.published_at],["统计期",evidence.period],["采集于",evidence.retrieved_at],
+    ["本次检索",evidence.checked_at],["时间适用说明",evidence.time_basis],["检索反馈",evidence.error]];
+  replaceFacts(fields,record.filter(([,value])=>value).map(([label,value])=>({label,value})));
+  details.append(fields);return details;
+}
+function priceControls(answer){
+  const box=node("div");
+  if(answer.available_attributes?.length){
+    const details=node("details");const form=node("form");
+    const options=node("div");options.className="price-attributes";
+    for(const attribute of answer.available_attributes){
+      const label=node("label"),check=node("input");check.type="checkbox";check.name="attribute";
+      check.value=attribute;check.checked=answer.selected_attributes.includes(attribute);
+      label.append(check,node("span",attribute));options.append(label);
+    }
+    const button=node("button","按属性比价");button.type="submit";button.className="subtle";
+    form.append(options,button);form.addEventListener("submit",event=>{
+      event.preventDefault();
+      const selected=new FormData(form).getAll("attribute");
+      ask(selected.length ? "按所选属性比价" : "这个价格偏高吗？", selected.length ? selected : undefined);
+    });
+    details.append(node("summary","按属性筛选"),form);box.append(details);
+  }
+  if(answer.can_compare_quality){
+    const button=node("button","比质量");button.type="button";button.className="subtle";
+    button.addEventListener("click",()=>ask("能跟更贵款比质量吗？",answer.selected_attributes));
+    box.append(button);
+  }
+  return box;
+}
+function turnCard(turn,withPriceFilter) {
+  const row=node("article");row.className="turn";row.dataset.seq=turn.seq;
+  const question=node("h4",turn.question);
+  const answer=node("div");answer.className="answer";
+  if(turn.ai?.text){
+    const source=node("small","AI · "+turn.ai.model);source.className="ai-response";
+    const local=node("details");local.append(node("summary","本地原答"),node("p",turn.answer.answer));
+    answer.append(source,node("p",turn.ai.text),local);
+  }else{
+    answer.append(node("p",turn.answer.answer));
+    if(turn.ai?.error){
+      const status=node("small",turn.ai.error+"，已用本地回答");status.className="ai-response";
+      answer.append(status);
+    }
+  }
+  if(turn.answer.distribution)answer.append(pricePlot(turn.answer.distribution));
+  if(turn.evidence)answer.append(evidenceProof(turn.evidence));
+  if(turn.answer.facts.length || turn.answer.limits.length){
+    const details=node("details");const fields=node("dl");fields.className="facts";
+    replaceFacts(fields,turn.answer.facts);
+    details.append(node("summary","依据字段"),fields);
+    for(const limit of turn.answer.limits)details.append(node("p",limit));
+    answer.append(details);
+  }
+  if(withPriceFilter)answer.append(priceControls(turn.answer));
+  row.append(question,answer);
+  return row;
+}
+function pickAttribution(next,changed){
+  const previous=changed?"":$("citation").value;
+  const external=next.turns.filter(turn=>!turn.cites_turn && usableEvidence(turn));
+  $("attribution").hidden=!!next.decision || !external.length;
+  if(changed)$("attribution").open=false;
+  $("citation").replaceChildren(new Option("未关联",""),...external.map(t=>new Option(t.seq+" · "+t.question,String(t.seq))));
+  $("citation").value=external.some(t=>String(t.seq)===previous)?previous:"";
+  const required=!!$("citation").value;
+  $("without-field").hidden=!required;
+  $("without").required=required;
+  if(!required)$("without").value="";
+}
+function pricePlot({lower,equal,higher}) {
+  const plot=node("div");plot.className="price-figure";
+  const track=node("div");track.className="track";track.setAttribute("aria-hidden","true");
+  const counts=node("div");counts.className="counts";
+  for(const [count,label,color] of [[lower,"件更低","low"],[equal,"件同价","same"],[higher,"件更高","high"]]){
+    if(count){
+      const bar=node("span");bar.className=color;bar.style.flexGrow=count;
+      track.append(bar);
+    }
+    if(count || color!=="same")counts.append(node("span",count+" "+label));
+  }
+  const marker=node("b");
+  marker.style.left=(100*(lower+.5*equal)/(lower+equal+higher))+"%";
+  track.append(marker);plot.append(track,counts);
+  return plot;
+}
+function delta(rank) {
+  const difference=rank.previous-rank.current;
+  return difference ? (difference>0?"↑ ":"↓ ")+Math.abs(difference) : "—";
+}
+function setCategories(preferred=$("category").value) {
+  const categories=[...new Set(queueItems.filter(item=>item.batch===$("batch-filter").value).map(item=>item.category))].sort();
+  $("category").replaceChildren(new Option("全部类目",""),...categories.map(name=>new Option(name)));
+  $("category").value=categories.includes(preferred)?preferred:"";
+}
+function drawQueue() {
+  const batch=$("batch-filter").value, category=$("category").value;
+  queue=queueItems.filter(item=>item.batch===batch && (!category || item.category===category))
+    .sort((a,b)=>ranks[a.item_id].current-ranks[b.item_id].current || a.item_id.localeCompare(b.item_id));
+  const complete=queue.filter(item=>item.status==="已处理").length;
+  $("progress-value").textContent=complete+" / "+queue.length;
+  $("progress-fill").style.width=(queue.length?100*complete/queue.length:0)+"%";
+
+  $("filters").replaceChildren(...["全部","待处理","待补件","已处理"].map(name=>{
+    const button=node("button",name);button.type="button";
+    button.setAttribute("aria-pressed",String(name===selectedStatus));
+    button.addEventListener("click",()=>{
+      selectedStatus=name;drawQueue();$("filters").querySelector('[aria-pressed=true]').focus();
+    });
+    return button;
+  }));
+
+  const query=$("search").value.trim().toLocaleLowerCase();
+  const visible=queue.filter(item=>(selectedStatus==="全部" || item.status===selectedStatus) &&
+    (!query || (item.title+" "+item.item_id).toLocaleLowerCase().includes(query)));
+  $("list-info").textContent=visible.length+" 件";
+  let cutoff=false;
+  const rows=[];
+  for(const item of visible){
+    const rank=ranks[item.item_id];
+    if(category && !cutoff && rank.current>RANK_CUTOFF){
+      const line=node("div","前 100 曝光线");line.className="cutline";
+      rows.push(line);cutoff=true;
+    }
+    const choice=node("button");choice.className="product-choice";choice.type="button";
+    choice.dataset.item=item.item_id;
+    if(session?.card.item_id===item.item_id && session.market===$("queue-market").value)choice.setAttribute("aria-current","true");
+    const number=node("span",rank.current);number.className="queue-rank";
+    number.title="组内排名 "+rank.previous+" → "+rank.current;
+    const movement=node("small",delta(rank));movement.dataset.delta=rank.current>rank.previous?"down":rank.current<rank.previous?"up":"same";
+    number.append(movement);
+    const title=node("span");title.className="queue-title";
+    const price=item.price?" · "+item.price:"";
+    title.append(node("strong",item.title),node("small",item.category+price));
+    choice.title=item.title+" · "+item.item_id;
+    const label=item.status==="待处理"?item.suggestion:item.status;
+    const tag=node("span",label);tag.className="tag";tag.dataset.state=label;
+    choice.append(number,title,tag);
+    choice.addEventListener("click",()=>run(()=>selectItem(item.item_id,$("queue-market").value)));
+    rows.push(choice);
+  }
+  if(!rows.length){const empty=node("p","没有匹配商品");empty.className="empty";rows.push(empty);}
+  $("queue-list").replaceChildren(...rows);
+}
+async function list(market) {
+  const data=await api("/api/cases?market="+encodeURIComponent(market));
+  queueItems=data.cases;
+  setCategories();
+  drawQueue();
+}
+async function selectItem(id,market) {
+  await display(await api("/api/sessions/select",{item_id:id,market}));
+}
+function drawEvidence(next) {
+  const {card,decision,reference_prices:prices}=next;
+  const rule=card.topic_suggestions.find(question=>question.includes("规则"));
+  const trend=card.topic_suggestions.find(question=>question.includes("有多热"));
+  const options=[
+    ["price","类内价格","这个价格偏高吗？",prices ? `${prices.lower} 件更低 · ${prices.higher} 件更高` : ""],
+    ["layers","相似款与重复","按重复铺货再看一遍"],
+    ["quality","质量对照","能跟更贵款比质量吗？"],
+    ["info","模型依据","为什么建议这个动作？"],
+  ];
+  if(rule)options.splice(3,0,["shield","市场规则",rule,next.market+"市场"]);
+  if(trend)options.push(["trend","市场趋势",trend,next.market+"市场"]);
+  if(next.turns.some(usableEvidence))options.push(["back","撤去证据试算","去掉这条证据会怎样？"]);
+  $("evidence-empty").hidden=!decision;
+  $("shortcuts").replaceChildren(...(decision?[]:options.map(([icon,label,question,subtitle])=>{
+    const button=node("button");button.className="evidence-button";button.type="button";
+    if(next.turns.at(-1)?.question===question)button.dataset.active="";
+    const art=node("span");art.className="evidence-icon";art.append(glyph(icon));
+    const title=node("span");title.className="evidence-label";title.append(node("strong",label));
+    if(subtitle)title.append(node("small",subtitle));
+    button.append(art,title,glyph("chevron","ico evidence-arrow"));
+    button.addEventListener("click",()=>ask(question));
+    return button;
+  })));
+}
+async function display(next){
+  const changed=session?.id!==next.id;
+  session=next;
+  const {card,proposal,decision}=next;
+  $("sheet").hidden=false;
+  $("rail").hidden=false;
+  if(changed && $("batch-filter").value!==card.batch){
+    $("batch-filter").value=card.batch;
+    setCategories("");
+  }
+  $("empty-detail").hidden=true;
+  $("desk").dataset.mobile="case";
+  $("queue-market").value=next.market;
+  history.replaceState(null,"","#"+new URLSearchParams({s:next.id}));
+  $("item-id").textContent=card.item_id;
+  $("title").textContent=card.title;
+  const price=card.facts.find(field=>field.label==="站内参考价").value;
+  $("context").textContent=`${card.batch} · ${card.category} · ${next.market} · 参考价 ${price}`;
+  $("product-glyph").setAttribute("href","#i-"+({toys:"toy",apparel:"shirt",home_furnishings:"home"}[card.market_category] || "box"));
+  const rank=ranks[card.item_id];
+  $("rank-now").textContent="#"+rank.current;
+  $("rank-move").textContent=`${delta(rank)} · 原 #${rank.previous} / ${rank.total}`;
+  $("rank-zone").textContent=rank.current<=RANK_CUTOFF
+    ? (rank.previous>RANK_CUTOFF?"新进前 100":"前 100")
+    : (rank.previous<=RANK_CUTOFF?"移出前 100":"前 100 外");
+  $("summary").textContent=card.summary;
+  replaceFacts($("facts"),card.facts);
+  $("quality").hidden=!next.quality_input;
+  $("manual-toggle").hidden=!!decision;
+  $("copy").hidden=!proposal?.request;
+  $("ask").hidden=!!decision;
+  const state=proposal?.action || decision.decision;
+  $("decision").dataset.state=state;
+  const icon={"放行":"check","驳回":"stop","先补资料":"folder"}[state];
+  $("decision-glyph").setAttribute("href","#i-"+icon);
+  $("recommendation").textContent=decision?`已记录${decision.decision}`:
+    proposal.request ? "先补资料" : `建议${proposal.action}`;
+  $("score-figure").hidden=card.action_score==null || !!proposal?.request || !!proposal?.review_turn;
+  if(card.action_score!=null){
+    $("score-value").textContent=card.action_score.toFixed(3);
+    $("score-fill").style.width=(card.action_score*100)+"%";
+  }
+  const reason=decision?.reason || (proposal.request ? proposal.request : proposal.review_turn ? proposal.reason : "");
+  $("decision-note").textContent=reason;
+  $("decision-note").hidden=!reason;
+  if(next.quality_input)$("quality-title").textContent=`洗后尺寸变化率 · 对照款 ${next.quality_input.price}`;
+  if(changed){
+    toggle("manual","manual-toggle",false);
+    $("quality").open=false;$("recheck").reset();$("override").reset();$("ask").reset();
+  }
+  const visibleTurns=next.turns.filter(turn=>turn.answer.topic!=="deferred");
+  const lastPrice=visibleTurns.findLast(turn=>turn.answer.topic==="price");
+  $("turns").replaceChildren(...visibleTurns.map(turn=>turnCard(turn,!decision && turn===lastPrice)));
+  pickAttribution(next,changed);
+  $("locked-links").hidden=!decision;
+  if(decision){
+    const compare=next.history_comparison;
+    $("session-export").href=path("/export");
+    replaceFacts($("history"),[["历史基线动作",compare.baseline_verdict],["归档人审",compare.human_verdict],
+      ["归档理由",compare.human_note],["真实档位",compare.tier],["来源",compare.source],["口径",compare.notes]].map(([label,value])=>({label,value})));
+  }
+  drawEvidence(next);
+  await list(next.market);
+  const item=queueItems.find(item=>item.item_id===card.item_id);
+  $("probability").textContent=(100*item.sa_probability).toFixed(1)+"%";
+  setPrimary();
+  if(changed){
+    $("inspector").scrollTop=0;
+    if(!narrow.matches)$("queue-list").querySelector('[aria-current=true]')?.scrollIntoView({block:"nearest"});
+    $("title").focus({preventScroll:true});
+    if(narrow.matches)window.scrollTo(0,0);
+  }
+}
+function pending(exclude) {
+  const index=queue.findIndex(item=>item.item_id===exclude);
+  return [...queue.slice(index+1),...queue.slice(0,Math.max(0,index))].find(item=>item.status==="待处理");
+}
+function setPrimary() {
+  if(!session)return;
+  const {card,proposal,decision,deferred}=session;
+  $("primary-text").textContent=decision || deferred ? (pending(card.item_id) ? "下一件" : "返回队列") :
+    proposal.request ? "存入待补件并继续" : `采纳${proposal.action}并继续`;
+}
+async function continueAfter(saved){
+  await list(saved.market);
+  const next=pending(saved.card.item_id);
+  if(next){
+    try { await selectItem(next.item_id,saved.market); }
+    catch(error) { await display(saved);throw error; }
+  }else {
+    await display(saved);
+    notice("当前队列已处理完");
+  }
+}
+function ask(question,selectedAttributes,useAI=false){
+  if(!question.trim())return;
+  const data={question,refresh:true,use_ai:useAI};
+  if(selectedAttributes)data.price_attributes=selectedAttributes;
+  run(async()=>{
+    await display(await api(path("/ask"),data));
+    $("ask").reset();
+    const answer=$("turns").lastElementChild;
+    answer.scrollIntoView({block:"nearest"});
+  });
+}
+$("primary").addEventListener("click",()=>run(async()=>{
+  if(session.decision || session.deferred){
+    if(pending(session.card.item_id))return continueAfter(session);
+    selectedStatus="全部";drawQueue();$("desk").dataset.mobile="list";$("search").focus();return;
+  }
+  const deferred=!!session.proposal.request;
+  const saved=await api(path(deferred?"/defer":"/adopt"),{turn_count:session.turns.length});
+  $("saved").textContent=deferred ? `${saved.card.title}已存入待补件` : `${saved.card.title}已记录${saved.decision.decision}`;
+  await continueAfter(saved);
+}));
+$("override").addEventListener("submit",event=>{
+  event.preventDefault();const values=new FormData(event.currentTarget);const decision=event.submitter.value;
+  run(async()=>{
+    const data={decision,reason:values.get("reason")};
+    if(values.get("evidence_seq")){
+      data.evidence_seq=Number(values.get("evidence_seq"));
+      data.without_evidence_decision=values.get("without_evidence_decision");
+    }
+    const saved=await api(path("/decide"),data);
+    $("saved").textContent=`${saved.card.title}已记录${decision}`;await continueAfter(saved);
+  });
+});
+$("recheck").addEventListener("submit",event=>{
+  event.preventDefault();const values=new FormData(event.currentTarget);
+  const payload={...Object.fromEntries(values),comparison_seq:session.quality_input.seq,
+    own_change_pct:Number(values.get("own_change_pct")),peer_change_pct:Number(values.get("peer_change_pct")),
+    same_spec_and_method:values.has("same_spec_and_method"),accept_strict_quality_condition:values.has("accept_strict_quality_condition")};
+  run(async()=>{await display(await api(path("/recheck"),payload));$("recheck").reset();$("quality").open=false;$("recommendation").scrollIntoView({block:"nearest"});});
+});
+$("manual-toggle").addEventListener("click",()=>{
+  toggle("manual","manual-toggle",$("manual").hidden);
+  if(!$("manual").hidden)$("override").elements.reason.focus();
+});
+$("ask").addEventListener("submit",event=>{event.preventDefault();ask($("question").value,undefined,true);});
+const aiDialog=$("ai-dialog"), aiForm=$("ai-form");
+function showAIStatus(status){
+  $("ai-settings").textContent=status.configured?"AI 已配置":status.local_available?"本机 AI":"AI 设置";
+  $("ai-disable").hidden=!status.configured;
+}
+$("ai-settings").addEventListener("click",()=>run(async()=>{
+  const status=await api("/api/ai");
+  showAIStatus(status);
+  aiForm.reset();
+  aiForm.elements.base_url.value=status.base_url;
+  aiForm.elements.model.value=status.model;
+  $("ai-error").textContent="";
+  aiDialog.showModal();
+}));
+$("ai-close").addEventListener("click",()=>aiDialog.close());
+aiDialog.addEventListener("close",()=>{aiForm.elements.api_key.value="";});
+aiForm.addEventListener("submit",event=>{
+  event.preventDefault();
+  const settings=Object.fromEntries(new FormData(aiForm));
+  run(async()=>{
+    $("ai-error").textContent="";
+    try{
+      showAIStatus(await api("/api/ai",settings));aiDialog.close();
+    }catch(error){$("ai-error").textContent=error.message;}
+  });
+});
+$("ai-disable").addEventListener("click",()=>run(async()=>{
+  showAIStatus(await api("/api/ai",{enabled:false}));aiDialog.close();
+}));
+$("copy").addEventListener("click",()=>run(async()=>{await navigator.clipboard.writeText(session.proposal.request);$("saved").textContent="补件清单已复制";}));
+$("citation").addEventListener("change",()=>{
+  const active=!!$("citation").value;
+  $("without-field").hidden=!active;$("without").required=active;
+  $("without").value="";
+});
+$("search").addEventListener("input",drawQueue);
+function clearCase(){
+  session=null;
+  $("sheet").hidden=true;
+  $("rail").hidden=true;
+  $("empty-detail").hidden=false;
+  $("saved").textContent="";
+  history.replaceState(null,"",location.pathname);
+}
+async function chooseFiltered(){
+  drawQueue();
+  if(!narrow.matches && (!session || !queue.some(item=>item.item_id===session.card.item_id))){
+    const next=pending() || queue[0];
+    if(next)await selectItem(next.item_id,$("queue-market").value);
+    else clearCase();
+  }
+  setPrimary();
+}
+$("queue-market").addEventListener("change",()=>run(async()=>{
+  const market=$("queue-market").value;
+  if(session?.market!==market)clearCase();
+  await list(market);
+  await chooseFiltered();
+}));
+$("batch-filter").addEventListener("change",()=>run(async()=>{setCategories();await chooseFiltered();}));
+$("category").addEventListener("change",()=>run(chooseFiltered));
+$("back-to-list").addEventListener("click",()=>{
+  $("desk").dataset.mobile="list";
+  $("queue-list").querySelector('[aria-current=true]')?.focus();
+  window.scrollTo(0,0);
+});
+run(async()=>{
+  if(location.protocol==="file:")throw new Error("请通过启动脚本打开工作台");
+  const [rankData, aiStatus]=await Promise.all([api("/ranks.json"),api("/api/ai")]);
+  ranks=rankData;showAIStatus(aiStatus);
+  const params=new URLSearchParams(location.hash.slice(1));
+  const id=params.get("s"), item=params.get("item");
+  if(item && Object.hasOwn(ranks,item)){await selectItem(item,"美国");return;}
+  const recent=id ? await api("/api/sessions/"+encodeURIComponent(id)) : await api("/api/resume");
+  if(recent){await display(recent);return;}
+  if(item && Object.hasOwn(ranks,item)){await selectItem(item,"美国");return;}
+  await list("美国");
+  await chooseFiltered();
+});
+window.addEventListener("hashchange",()=>location.reload());
+</script>
+<script type="module" src="/glass.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "apparel.trend": {
+    "source": "U.S. Census Bureau · Advance Monthly Retail Trade（FRED 发布）",
+    "title": "Retail Sales: Clothing and Clothing Accessories Stores",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MRTSSM448USN",
+    "published_at": "2026-08（统计期次月）",
+    "period": "2026年7月",
+    "quote": "MRTSSM448USN | 2026-07 | 26161 百万美元 | 环比 +6.4% | 同比 +4.5%",
+    "conclusion": "服装及配饰零售店在2026年7月的零售额经季节调整后环比 +6.4%、同比 +4.5%。行业总额只说明类目景气，无法据此确认某款热销。",
+    "time_basis": "观测值截至 2026-07，官方初估通常在次月中旬发布，早于 B01（2026-08-24）。该快照不使用任何晚于 2026-07 的观测，因此不随联网更新。",
+    "locator": "FRED 系列 MRTSSM448USN，月度、季节调整、百万美元；取 2026-07 及其前 12 个月计算同比。",
+    "series": "MRTSSM448USN",
+    "source_sha256": "d6d53a0946d227f025c32217be64a6cf2fc33efa814951c1c66b27bf30af1550",
+    "retrieved_at": "2026-11-28T07:05:41+00:00"
+  },
+  "home_furnishings.trend": {
+    "source": "U.S. Census Bureau · Advance Monthly Retail Trade（FRED 发布）",
+    "title": "Retail Sales: Furniture and Home Furnishings Stores",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MRTSSM442USN",
+    "published_at": "2026-08（统计期次月）",
+    "period": "2026年7月",
+    "quote": "MRTSSM442USN | 2026-07 | 10770 百万美元 | 环比 +2.4% | 同比 -2.8%",
+    "conclusion": "家具及家居陈设零售店在2026年7月的零售额经季节调整后环比 +2.4%、同比 -2.8%。行业总额只说明类目景气，无法据此确认某款热销。",
+    "time_basis": "观测值截至 2026-07，官方初估通常在次月中旬发布，早于 B01（2026-08-24）。该快照不使用任何晚于 2026-07 的观测，因此不随联网更新。",
+    "locator": "FRED 系列 MRTSSM442USN，月度、季节调整、百万美元；取 2026-07 及其前 12 个月计算同比。",
+    "series": "MRTSSM442USN",
+    "source_sha256": "1dd772250ccfe95cf2bfd3d49cddab3dc9dce56cddc1389f955ffd5b930b9448",
+    "retrieved_at": "2026-11-28T07:05:41+00:00"
+  },
+  "toys.rule": {
+    "query": "Federal Register | CPSC | Rule | Safety Standard Mandating ASTM F963 for Toys",
+    "source": "Federal Register · U.S. Consumer Product Safety Commission",
+    "title": "Safety Standard Mandating ASTM F963 for Toys",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-18/pdf/2024-00741.pdf",
+    "published_at": "2024-01-18",
+    "period": "",
+    "retrieved_at": "2026-11-21T00:41:51+00:00",
+    "quote": "In accordance with those procedures, the Consumer Product Safety Commission (CPSC or Commission) has allowed the revised standard, ASTM F963-23, to become the mandatory toy standard.",
+    "conclusion": "CPSC 在该公告中将 ASTM F963-23 列为强制玩具标准。复核时先确认产品适用范围、年龄标示和对应测试资料。",
+    "time_basis": "公开规则自发布日期可查，查询只使用法规名称。该文书说明发布时的要求，商品适用性及后续修订需另行核实。",
+    "query_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=Safety+Standard+Mandating+ASTM+F963+for+Toys&conditions%5Bagencies%5D%5B%5D=consumer-product-safety-commission&conditions%5Btype%5D%5B%5D=RULE&per_page=20",
+    "locator": "Federal Register 2024-00741, Summary",
+    "source_api": "https://www.federalregister.gov/api/v1/documents/2024-00741.json",
+    "source_sha256": "4d4e9b2eac26bc95ae7113a72f5d6e2fa052e8405711dee7573d73e1ad5e772a"
+  },
+  "apparel.rule": {
+    "query": "Federal Register | CPSC | Rule | Standard for the Flammability of Clothing Textiles",
+    "source": "Federal Register · U.S. Consumer Product Safety Commission",
+    "title": "Standard for the Flammability of Clothing Textiles",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23388.pdf",
+    "published_at": "2023-10-25",
+    "period": "",
+    "retrieved_at": "2026-11-21T00:41:53+00:00",
+    "quote": "The revisions clarify existing provisions, expand permissible equipment and materials for testing, and update equipment requirements that are outdated.",
+    "conclusion": "CPSC 修订了服装纺织品燃烧性能标准中的测试规定。复核时先查面料、用途和豁免条件，再索取适用的检测依据。",
+    "time_basis": "公开规则自发布日期可查，查询只使用法规名称。该文书说明发布时的要求，商品适用性及后续修订需另行核实。",
+    "query_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=Standard+for+the+Flammability+of+Clothing+Textiles&conditions%5Bagencies%5D%5B%5D=consumer-product-safety-commission&conditions%5Btype%5D%5B%5D=RULE&per_page=20",
+    "locator": "Federal Register 2023-23388, Summary",
+    "source_api": "https://www.federalregister.gov/api/v1/documents/2023-23388.json",
+    "source_sha256": "3e9ab564579544786db277961ee66b3e50bceddc6d5cc012c15956a880ead8ed"
+  }
+}

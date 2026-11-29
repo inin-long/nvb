@@ -1,0 +1,10 @@
+node_modules
+
+*.exe
+*.dll
+
+*.gguf
+*.sqlite3
+
+运行时/Python
+

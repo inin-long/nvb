@@ -1,0 +1,2459 @@
+{
+  "exported_at": "2026-11-28T12:02:35+00:00",
+  "interactive": {
+    "locked_sessions": 24,
+    "followups": 22,
+    "distinct_items": 24,
+    "online_sources": 4,
+    "replayed_sources": 0,
+    "adopted_recommendations": 11,
+    "overrides_after_followup": 11,
+    "explicit_external_change": 4
+  },
+  "counting_note": "按交互模式记录；是否由真实队员或买手操作由队伍核实。技术验收单列。",
+  "technical_sessions": 0,
+  "sessions": [
+    {
+      "id": "74a287d7e773765b4f6c1250",
+      "market": "美国",
+      "created_at": "2026-11-28T08:01:52+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-002039",
+        "title": "发夹",
+        "market_category": "",
+        "batch": "B04",
+        "category": "Apparel Accessories",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.546，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 20.1%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Apparel Accessories",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "均码；发夹；件；锌合金；其他(非运输敏感品)；多色；聚酯纤维(涤纶)；否；Cute可爱；几何图案；ALL/全球/所有；BB夹",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "26.0",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.5459",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 70 件，其中 21 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.5459128584462376
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T08:02:07+00:00",
+          "question": "标题里有没有违规词？按 R04 再看一遍",
+          "answer": {
+            "topic": "other",
+            "answer": "官方事项「标题违规词」要求核对“标题含极限词/敏感词/无依据功效表述”。本品记录未给出足够材料判断该项，请补对应原件。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "审核事项",
+                "value": "标题含极限词/敏感词/无依据功效表述",
+                "source": "audit_reason_dict.csv · R04"
+              }
+            ],
+            "limits": []
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "驳回",
+        "reason": "按 R04，标题含无依据功效表述，退回修改后再审",
+        "time": "2026-11-28T08:02:56+00:00",
+        "initial_decision": "放行",
+        "overridden": true,
+        "evidence_seq": null,
+        "without_evidence_decision": null
+      },
+      "history_comparison": {
+        "baseline_score": "0.1359",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.462；店铺历史爆款率=00-05% 贡献-0.234；关注规模带=b09 贡献+0.221",
+        "human_verdict": "驳回",
+        "human_note": "驳回：标题违规词问题（参考标准码 R04）",
+        "tier": "C",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "a1182f34634eeb543fb33200",
+      "market": "美国",
+      "created_at": "2026-11-28T08:04:14+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-004166",
+        "title": "上新商品",
+        "market_category": "",
+        "batch": "B05",
+        "category": "Apparel Accessories",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.773，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 32.0%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Apparel Accessories",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "均码；节日装扮道具；件；聚酯纤维(涤纶)；其他(非运输敏感品)；黑色；否；A；纯色；穿戴类装扮道具",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "缺失",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.7732",
+            "source": "复核实验/items.json · B05 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 7 件，其中 4 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.7732363946235753
+      },
+      "turns": [],
+      "decision": {
+        "decision": "放行",
+        "reason": "代价加权动作分 0.773，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 32.0%。",
+        "time": "2026-11-28T10:10:28+00:00",
+        "initial_decision": "放行",
+        "overridden": false,
+        "evidence_seq": null,
+        "without_evidence_decision": null,
+        "adopted": true
+      },
+      "history_comparison": {
+        "baseline_score": "0.354",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "店铺历史爆款率=100-105% 贡献+0.490；供应商地区=CN 贡献+0.437；关注规模带=b09 贡献+0.215",
+        "human_verdict": "驳回",
+        "human_note": "驳回：素材完整性问题（参考标准码 R01）",
+        "tier": "B",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "22638e677e179c6325ea51e0",
+      "market": "美国",
+      "created_at": "2026-11-28T08:04:23+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-022765",
+        "title": "托特包",
+        "market_category": "",
+        "batch": "B04",
+        "category": "Bags & Luggage",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.734，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 23.1%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Bags & Luggage",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "托特包；件；聚酯纤维(涤纶)；Office通勤；其他(非运输敏感品)；多色；无次要材质；否；时尚；纯色；单肩托特包",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "34.0",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.7335",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 93 件，其中 15 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.7335105161117376
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T08:23:02+00:00",
+          "question": "`标题有违规词吗？按 R04 再看一遍",
+          "answer": {
+            "topic": "other",
+            "answer": "官方事项「标题违规词」要求核对“标题含极限词/敏感词/无依据功效表述”。本品记录未给出足够材料判断该项，请补对应原件。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "审核事项",
+                "value": "标题含极限词/敏感词/无依据功效表述",
+                "source": "audit_reason_dict.csv · R04"
+              }
+            ],
+            "limits": []
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "驳回",
+        "reason": "按 R04，标题含极限词，修改后重审",
+        "time": "2026-11-28T08:23:17+00:00",
+        "initial_decision": "放行",
+        "overridden": true,
+        "evidence_seq": null,
+        "without_evidence_decision": null
+      },
+      "history_comparison": {
+        "baseline_score": "0.2865",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.516；关注规模带=b09 贡献+0.267；在售规模带=b06 贡献+0.267",
+        "human_verdict": "驳回",
+        "human_note": "驳回：标题违规词问题（参考标准码 R04）",
+        "tier": "B",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "08a96c8311de158c5ae38fb9",
+      "market": "美国",
+      "created_at": "2026-11-28T08:04:24+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-004849",
+        "title": "上新商品",
+        "market_category": "",
+        "batch": "B04",
+        "category": "Sports & Outdoor",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.668，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 27.3%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Sports & Outdoor",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "黑色；流苏腰饰；件；聚酯纤维(涤纶)；其他(非运输敏感品)；多色；否；梭织；女士；无",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "30.79",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.6685",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 17 件，其中 4 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.6684682724638438
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T08:04:53+00:00",
+          "question": "这个图案有 IP 风险吗？按 R08 再看一遍",
+          "answer": {
+            "topic": "other",
+            "answer": "官方事项「IP 风险」要求核对“图案/版型疑似侵犯他人知识产权，需商家申明”。本品记录未给出足够材料判断该项，请补对应原件。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "审核事项",
+                "value": "图案/版型疑似侵犯他人知识产权，需商家申明",
+                "source": "audit_reason_dict.csv · R08"
+              }
+            ],
+            "limits": []
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "驳回",
+        "reason": "按 R08，图案疑似侵权且商家未申明，补授权后重审",
+        "time": "2026-11-28T08:05:40+00:00",
+        "initial_decision": "放行",
+        "overridden": true,
+        "evidence_seq": null,
+        "without_evidence_decision": null
+      },
+      "history_comparison": {
+        "baseline_score": "0.2316",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.322；在售规模带=b06 贡献+0.248；关注规模带=b09 贡献+0.220",
+        "human_verdict": "驳回",
+        "human_note": "驳回：IP 风险问题（参考标准码 R08）",
+        "tier": "B",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "dedad38034496f4ddcc3d315",
+      "market": "美国",
+      "created_at": "2026-11-28T08:18:04+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-011552",
+        "title": "装饰贴纸",
+        "market_category": "",
+        "batch": "B04",
+        "category": "Beauty & Health",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.704，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 24.2%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Beauty & Health",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "装饰贴纸；件；AS(丙烯腈-苯乙烯树脂)；其他(非运输敏感品)；多色；父亲节；简约风；指甲凝胶甲贴；无型号；无",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "11.9",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.7042",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 8 件，其中 1 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.7042237877222516
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T08:18:25+00:00",
+          "question": "图片规格符合要求吗？按 R02 再看一遍",
+          "answer": {
+            "topic": "other",
+            "answer": "官方事项「图片规格」要求核对“图片清晰度、比例或背景不符合类目要求”。本品记录未给出足够材料判断该项，请补对应原件。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "审核事项",
+                "value": "图片清晰度、比例或背景不符合类目要求",
+                "source": "audit_reason_dict.csv · R02"
+              }
+            ],
+            "limits": []
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "驳回",
+        "reason": "按 R02，主图背景与比例不符合类目要求",
+        "time": "2026-11-28T08:18:59+00:00",
+        "initial_decision": "放行",
+        "overridden": true,
+        "evidence_seq": null,
+        "without_evidence_decision": null
+      },
+      "history_comparison": {
+        "baseline_score": "0.1875",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.370；店铺主营=Beauty & Health 贡献+0.307；店铺历史爆款率=00-05% 贡献-0.252",
+        "human_verdict": "驳回",
+        "human_note": "驳回：图片规格问题（参考标准码 R02）",
+        "tier": "C",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "7d0d8b96534d8585f0681ac9",
+      "market": "美国",
+      "created_at": "2026-11-28T08:19:34+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-012615",
+        "title": "商品资料待补",
+        "market_category": "",
+        "batch": "B05",
+        "category": "Women Apparel",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.631，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 19.0%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Women Apparel",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "缺失",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "2063.0",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.6305",
+            "source": "复核实验/items.json · B05 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 400 件，其中 14 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.6305329628674994
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T08:19:48+00:00",
+          "question": "这个标价合理吗？按 R06 再看一遍",
+          "answer": {
+            "topic": "price",
+            "answer": "更早的同叶类商品有 241 件记录了参考价，中位数为 14.67。其中 224 件比本款低，0 件同价，17 件更高。本款位于 92.9% 分位。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "本款参考价",
+                "value": "2063.0",
+                "source": "train.csv · price"
+              },
+              {
+                "label": "同叶类历史有效价",
+                "value": "241 件",
+                "source": "train.csv · 同叶类、严格前批、按所选属性筛选后有参考价的商品"
+              },
+              {
+                "label": "价格异常定义",
+                "value": "同类目同属性价格显著偏离，疑似标错或引流",
+                "source": "audit_reason_dict.csv · R06"
+              }
+            ],
+            "limits": [
+              "同一叶类可包含不同属性、数量和规格；相对价位不足以认定标错。"
+            ],
+            "available_attributes": [],
+            "selected_attributes": [],
+            "distribution": {
+              "lower": 224,
+              "equal": 0,
+              "higher": 17
+            },
+            "can_compare_quality": false
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "驳回",
+        "reason": "按 R06，报价位于同叶类 93% 分位，疑标错，先驳回核价",
+        "time": "2026-11-28T08:20:09+00:00",
+        "initial_decision": "放行",
+        "overridden": true,
+        "evidence_seq": null,
+        "without_evidence_decision": null
+      },
+      "history_comparison": {
+        "baseline_score": "0.2174",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=JP 贡献-1.107；店铺历史爆款率=100-105% 贡献+0.894；在售规模带=b03 贡献+0.502",
+        "human_verdict": "驳回",
+        "human_note": "驳回：价格异常问题（参考标准码 R06）",
+        "tier": "A",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "d91df18a71cd96a2a2f8344d",
+      "market": "美国",
+      "created_at": "2026-11-28T08:20:34+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-023032",
+        "title": "装饰贴纸",
+        "market_category": "",
+        "batch": "B04",
+        "category": "Home & Living",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.595，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 20.1%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Home & Living",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "装饰贴纸；件；PVC(聚氯乙烯)；节日&派对；其他(非运输敏感品)；无次要材质；无型号；无",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "缺失",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.5946",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 75 件，其中 15 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.5945550496497131
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T08:21:09+00:00",
+          "question": "类目挂对了吗？按 R03 再看一遍",
+          "answer": {
+            "topic": "other",
+            "answer": "官方事项「类目错挂」要求核对“商品实际属性与所挂类目不匹配”。本品记录未给出足够材料判断该项，请补对应原件。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "审核事项",
+                "value": "商品实际属性与所挂类目不匹配",
+                "source": "audit_reason_dict.csv · R03"
+              }
+            ],
+            "limits": []
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "驳回",
+        "reason": "按 R03，商品属性与所挂叶类不符，改挂后重审",
+        "time": "2026-11-28T08:21:44+00:00",
+        "initial_decision": "放行",
+        "overridden": true,
+        "evidence_seq": null,
+        "without_evidence_decision": null
+      },
+      "history_comparison": {
+        "baseline_score": "0.2372",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.516；在售规模带=b05 贡献+0.409；店铺历史爆款率=60-65% 贡献+0.283",
+        "human_verdict": "驳回",
+        "human_note": "驳回：类目错挂问题（参考标准码 R03）",
+        "tier": "B",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "a72fed448b819ad85ff56f45",
+      "market": "美国",
+      "created_at": "2026-11-28T08:21:44+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-024658",
+        "title": "节日装饰摆件",
+        "market_category": "home_furnishings",
+        "batch": "B04",
+        "category": "Home & Living",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.676，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 25.8%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "这个风格在目标市场最近有多热？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Home & Living",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "节日装饰摆件；件；木；节日&派对；其他(非运输敏感品)；多色；无次要材质；无",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "5.98",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.6758",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 75 件，其中 15 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.675824154819487
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T08:22:09+00:00",
+          "question": "类目挂对了吗？按 R03 再看一遍",
+          "answer": {
+            "topic": "other",
+            "answer": "官方事项「类目错挂」要求核对“商品实际属性与所挂类目不匹配”。本品记录未给出足够材料判断该项，请补对应原件。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "审核事项",
+                "value": "商品实际属性与所挂类目不匹配",
+                "source": "audit_reason_dict.csv · R03"
+              }
+            ],
+            "limits": []
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "驳回",
+        "reason": "按 R03，商品属性与所挂叶类不符，改挂后重审",
+        "time": "2026-11-28T08:22:19+00:00",
+        "initial_decision": "放行",
+        "overridden": true,
+        "evidence_seq": null,
+        "without_evidence_decision": null
+      },
+      "history_comparison": {
+        "baseline_score": "0.2691",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.408；店铺历史爆款率=50-55% 贡献+0.294；关注规模带=b09 贡献+0.211",
+        "human_verdict": "驳回",
+        "human_note": "驳回：图片规格问题（参考标准码 R02）",
+        "tier": "C",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "31fb34f542141051a6146df9",
+      "market": "美国",
+      "created_at": "2026-11-28T08:23:17+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-015941",
+        "title": "商品资料待补",
+        "market_category": "",
+        "batch": "B04",
+        "category": "Men",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.773，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 23.5%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Men",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "缺失",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "缺失",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.7726",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "没有更早的可比商品",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.7726018034492689
+      },
+      "turns": [],
+      "decision": {
+        "decision": "驳回",
+        "reason": "规则未命中本品适用范围，属性与近期需求匹配，撤销驳回",
+        "time": "2026-11-28T09:36:41+00:00",
+        "initial_decision": "放行",
+        "overridden": true,
+        "evidence_seq": null,
+        "without_evidence_decision": null
+      },
+      "history_comparison": {
+        "baseline_score": "0.3599",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.441；关注规模带=b09 贡献+0.428；在售规模带=b06 贡献+0.327",
+        "human_verdict": "放行",
+        "human_note": "复核后放行：所在类目需求指数上行，予以放行",
+        "tier": "A",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "da9e0bbbc873a0fd98106699",
+      "market": "美国",
+      "created_at": "2026-11-28T08:23:55+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-025886",
+        "title": "毛衣",
+        "market_category": "apparel",
+        "batch": "B04",
+        "category": "Kids",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.899，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 33.6%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "这个风格在目标市场最近有多热？",
+          "服装面料要核对哪些市场规则？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Kids",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "6Y；毛衣；件；毛织；红色；聚酯纤维(涤纶)；Cute可爱；ALL/全球/所有",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "31.4",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.8988",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 3 件，其中 1 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.8987572468365536
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T08:24:46+00:00",
+          "question": "服装面料要核对哪些市场规则？",
+          "answer": {
+            "topic": "rule",
+            "answer": "CPSC 修订了服装纺织品燃烧性能标准中的测试规定。复核时先查面料、用途和豁免条件，再索取适用的检测依据。 已生成本款的补件清单。",
+            "recommendation": "待核",
+            "facts": [
+              {
+                "label": "本品类型依据",
+                "value": "毛衣",
+                "source": "train.csv · attr_vals 本地匹配"
+              },
+              {
+                "label": "目标市场",
+                "value": "美国",
+                "source": "买手选择；供应商注册地不用于推断目的地"
+              },
+              {
+                "label": "资质复核事项",
+                "value": "目标市场要求的认证/检测报告未上传",
+                "source": "audit_reason_dict.csv · R07"
+              },
+              {
+                "label": "公开规则原文",
+                "value": "The revisions clarify existing provisions, expand permissible equipment and materials for testing, and update equipment requirements that are outdated.",
+                "source": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23388.pdf"
+              }
+            ],
+            "limits": [
+              "目前材料未证实本品落入该规则、也未显示必需文件缺失。待核表示补材料。",
+              "来源的统计或生效时间见证据卡。脱敏上架批次没有公开日历映射。"
+            ]
+          },
+          "evidence": {
+            "status": "live",
+            "query": "Federal Register | CPSC | Rule | Standard for the Flammability of Clothing Textiles",
+            "source": "Federal Register · U.S. Consumer Product Safety Commission",
+            "title": "Standard for the Flammability of Clothing Textiles",
+            "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23388.pdf",
+            "published_at": "2023-10-25",
+            "period": "",
+            "retrieved_at": "2026-11-28T08:24:46+00:00",
+            "quote": "The revisions clarify existing provisions, expand permissible equipment and materials for testing, and update equipment requirements that are outdated.",
+            "conclusion": "CPSC 修订了服装纺织品燃烧性能标准中的测试规定。复核时先查面料、用途和豁免条件，再索取适用的检测依据。",
+            "time_basis": "公开规则自发布日期可查，查询只使用法规名称。该文书说明发布时的要求，商品适用性及后续修订需另行核实。",
+            "checked_at": "2026-11-28T08:24:44+00:00",
+            "error": "",
+            "query_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=Standard+for+the+Flammability+of+Clothing+Textiles&conditions%5Bagencies%5D%5B%5D=consumer-product-safety-commission&conditions%5Btype%5D%5B%5D=RULE&per_page=20",
+            "locator": "Federal Register 2023-23388, Summary",
+            "source_api": "https://www.federalregister.gov/api/v1/documents/2023-23388.json",
+            "source_sha256": "3e9ab564579544786db277961ee66b3e50bceddc6d5cc012c15956a880ead8ed"
+          },
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "驳回",
+        "reason": "按 CPSC 燃烧性能标准，检测依据未提供；另标题含极限词，补齐后重审",
+        "time": "2026-11-28T08:49:08+00:00",
+        "initial_decision": "放行",
+        "overridden": true,
+        "evidence_seq": 1,
+        "without_evidence_decision": "放行"
+      },
+      "history_comparison": {
+        "baseline_score": "0.4295",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.468；店铺主营=Kids 贡献+0.385；属性种类=28 贡献+0.337",
+        "human_verdict": "驳回",
+        "human_note": "驳回：标题违规词问题（参考标准码 R04）",
+        "tier": "A",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "0144aaadb0e49fbf7a2cec8d",
+      "market": "美国",
+      "created_at": "2026-11-28T08:52:30+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-018046",
+        "title": "解压玩具",
+        "market_category": "toys",
+        "batch": "B04",
+        "category": "Toys & Games",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.703，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 28.9%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "目标市场的玩具规则会改变建议吗？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Toys & Games",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "均码；解压玩具；件；硅胶；其他(非运输敏感品)；多色",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "缺失",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.7032",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 370 件，其中 72 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.7031529220271937
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T09:33:05+00:00",
+          "question": "目标市场的玩具规则会改变建议吗？",
+          "answer": {
+            "topic": "rule",
+            "answer": "CPSC 在该公告中将 ASTM F963-23 列为强制玩具标准。复核时先确认产品适用范围、年龄标示和对应测试资料。 已生成本款的补件清单。",
+            "recommendation": "待核",
+            "facts": [
+              {
+                "label": "本品类型依据",
+                "value": "解压玩具",
+                "source": "train.csv · attr_vals 本地匹配"
+              },
+              {
+                "label": "目标市场",
+                "value": "美国",
+                "source": "买手选择；供应商注册地不用于推断目的地"
+              },
+              {
+                "label": "资质复核事项",
+                "value": "目标市场要求的认证/检测报告未上传",
+                "source": "audit_reason_dict.csv · R07"
+              },
+              {
+                "label": "公开规则原文",
+                "value": "In accordance with those procedures, the Consumer Product Safety Commission (CPSC or Commission) has allowed the revised standard, ASTM F963-23, to become the mandatory toy standard.",
+                "source": "https://www.govinfo.gov/content/pkg/FR-2024-01-18/pdf/2024-00741.pdf"
+              }
+            ],
+            "limits": [
+              "目前材料未证实本品落入该规则、也未显示必需文件缺失。待核表示补材料。",
+              "来源的统计或生效时间见证据卡。脱敏上架批次没有公开日历映射。"
+            ]
+          },
+          "evidence": {
+            "status": "live",
+            "query": "Federal Register | CPSC | Rule | Safety Standard Mandating ASTM F963 for Toys",
+            "source": "Federal Register · U.S. Consumer Product Safety Commission",
+            "title": "Safety Standard Mandating ASTM F963 for Toys",
+            "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-18/pdf/2024-00741.pdf",
+            "published_at": "2024-01-18",
+            "period": "",
+            "retrieved_at": "2026-11-28T09:33:05+00:00",
+            "quote": "In accordance with those procedures, the Consumer Product Safety Commission (CPSC or Commission) has allowed the revised standard, ASTM F963-23, to become the mandatory toy standard.",
+            "conclusion": "CPSC 在该公告中将 ASTM F963-23 列为强制玩具标准。复核时先确认产品适用范围、年龄标示和对应测试资料。",
+            "time_basis": "公开规则自发布日期可查，查询只使用法规名称。该文书说明发布时的要求，商品适用性及后续修订需另行核实。",
+            "checked_at": "2026-11-28T09:33:03+00:00",
+            "error": "",
+            "query_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=Safety+Standard+Mandating+ASTM+F963+for+Toys&conditions%5Bagencies%5D%5B%5D=consumer-product-safety-commission&conditions%5Btype%5D%5B%5D=RULE&per_page=20",
+            "locator": "Federal Register 2024-00741, Summary",
+            "source_api": "https://www.federalregister.gov/api/v1/documents/2024-00741.json",
+            "source_sha256": "4d4e9b2eac26bc95ae7113a72f5d6e2fa052e8405711dee7573d73e1ad5e772a"
+          },
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "驳回",
+        "reason": "按 ASTM F963-23，年龄标示与检测资料未提供，先驳回补件",
+        "time": "2026-11-28T09:34:38+00:00",
+        "initial_decision": "放行",
+        "overridden": true,
+        "evidence_seq": 1,
+        "without_evidence_decision": "放行"
+      },
+      "history_comparison": {
+        "baseline_score": "0.3022",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.544；在售规模带=b00 贡献+0.298；店铺历史爆款率=60-65% 贡献+0.253",
+        "human_verdict": "驳回",
+        "human_note": "驳回：标题违规词问题（参考标准码 R04）",
+        "tier": "B",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "7abc7e92cc300e6aabf586ce",
+      "market": "美国",
+      "created_at": "2026-11-28T09:34:38+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-018839",
+        "title": "解压玩具",
+        "market_category": "toys",
+        "batch": "B04",
+        "category": "Toys & Games",
+        "decision": "驳回",
+        "summary": "代价加权动作分 0.449，未超过 0.5 的放行阈值。五档模型估计 S/A 合计概率为 18.2%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "目标市场的玩具规则会改变建议吗？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Toys & Games",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "均码；解压玩具；件；TPR(热塑性橡胶材料)；其他(非运输敏感品)；多色；腈纶",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "9.89",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.4491",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 370 件，其中 72 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.44914461327803246
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T09:50:13+00:00",
+          "question": "目标市场的玩具规则会改变建议吗？",
+          "answer": {
+            "topic": "rule",
+            "answer": "CPSC 在该公告中将 ASTM F963-23 列为强制玩具标准。复核时先确认产品适用范围、年龄标示和对应测试资料。 已生成本款的补件清单。",
+            "recommendation": "待核",
+            "facts": [
+              {
+                "label": "本品类型依据",
+                "value": "解压玩具",
+                "source": "train.csv · attr_vals 本地匹配"
+              },
+              {
+                "label": "目标市场",
+                "value": "美国",
+                "source": "买手选择；供应商注册地不用于推断目的地"
+              },
+              {
+                "label": "资质复核事项",
+                "value": "目标市场要求的认证/检测报告未上传",
+                "source": "audit_reason_dict.csv · R07"
+              },
+              {
+                "label": "公开规则原文",
+                "value": "In accordance with those procedures, the Consumer Product Safety Commission (CPSC or Commission) has allowed the revised standard, ASTM F963-23, to become the mandatory toy standard.",
+                "source": "https://www.govinfo.gov/content/pkg/FR-2024-01-18/pdf/2024-00741.pdf"
+              }
+            ],
+            "limits": [
+              "目前材料未证实本品落入该规则、也未显示必需文件缺失。待核表示补材料。",
+              "来源的统计或生效时间见证据卡。脱敏上架批次没有公开日历映射。"
+            ]
+          },
+          "evidence": {
+            "status": "live",
+            "query": "Federal Register | CPSC | Rule | Safety Standard Mandating ASTM F963 for Toys",
+            "source": "Federal Register · U.S. Consumer Product Safety Commission",
+            "title": "Safety Standard Mandating ASTM F963 for Toys",
+            "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-18/pdf/2024-00741.pdf",
+            "published_at": "2024-01-18",
+            "period": "",
+            "retrieved_at": "2026-11-28T09:50:13+00:00",
+            "quote": "In accordance with those procedures, the Consumer Product Safety Commission (CPSC or Commission) has allowed the revised standard, ASTM F963-23, to become the mandatory toy standard.",
+            "conclusion": "CPSC 在该公告中将 ASTM F963-23 列为强制玩具标准。复核时先确认产品适用范围、年龄标示和对应测试资料。",
+            "time_basis": "公开规则自发布日期可查，查询只使用法规名称。该文书说明发布时的要求，商品适用性及后续修订需另行核实。",
+            "checked_at": "2026-11-28T09:50:11+00:00",
+            "error": "",
+            "query_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=Safety+Standard+Mandating+ASTM+F963+for+Toys&conditions%5Bagencies%5D%5B%5D=consumer-product-safety-commission&conditions%5Btype%5D%5B%5D=RULE&per_page=20",
+            "locator": "Federal Register 2024-00741, Summary",
+            "source_api": "https://www.federalregister.gov/api/v1/documents/2024-00741.json",
+            "source_sha256": "4d4e9b2eac26bc95ae7113a72f5d6e2fa052e8405711dee7573d73e1ad5e772a"
+          },
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "放行",
+        "reason": "规则未命中本品适用范围，属性与近期需求匹配，撤销驳回",
+        "time": "2026-11-28T09:51:00+00:00",
+        "initial_decision": "驳回",
+        "overridden": true,
+        "evidence_seq": 1,
+        "without_evidence_decision": "驳回"
+      },
+      "history_comparison": {
+        "baseline_score": "0.2613",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.443；在售规模带=b04 贡献+0.320；店铺历史爆款率=25-30% 贡献+0.134",
+        "human_verdict": "放行",
+        "human_note": "复核后放行：机审判低，实物与近期需求匹配",
+        "tier": "A",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "d67d79e1678ae920ea40ac4d",
+      "market": "美国",
+      "created_at": "2026-11-28T09:35:01+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-006844",
+        "title": "解压玩具",
+        "market_category": "toys",
+        "batch": "B05",
+        "category": "Toys & Games",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.723，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 26.2%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "目标市场的玩具规则会改变建议吗？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Toys & Games",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "骷髅；解压玩具；件；TPR(热塑性橡胶材料)；含膏状；多色；否；无",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "缺失",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.7228",
+            "source": "复核实验/items.json · B05 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 180 件，其中 42 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.7227855785302515
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T09:35:35+00:00",
+          "question": "目标市场的玩具规则会改变建议吗？",
+          "answer": {
+            "topic": "rule",
+            "answer": "CPSC 在该公告中将 ASTM F963-23 列为强制玩具标准。复核时先确认产品适用范围、年龄标示和对应测试资料。 已生成本款的补件清单。",
+            "recommendation": "待核",
+            "facts": [
+              {
+                "label": "本品类型依据",
+                "value": "解压玩具",
+                "source": "train.csv · attr_vals 本地匹配"
+              },
+              {
+                "label": "目标市场",
+                "value": "美国",
+                "source": "买手选择；供应商注册地不用于推断目的地"
+              },
+              {
+                "label": "资质复核事项",
+                "value": "目标市场要求的认证/检测报告未上传",
+                "source": "audit_reason_dict.csv · R07"
+              },
+              {
+                "label": "公开规则原文",
+                "value": "In accordance with those procedures, the Consumer Product Safety Commission (CPSC or Commission) has allowed the revised standard, ASTM F963-23, to become the mandatory toy standard.",
+                "source": "https://www.govinfo.gov/content/pkg/FR-2024-01-18/pdf/2024-00741.pdf"
+              }
+            ],
+            "limits": [
+              "目前材料未证实本品落入该规则、也未显示必需文件缺失。待核表示补材料。",
+              "来源的统计或生效时间见证据卡。脱敏上架批次没有公开日历映射。"
+            ]
+          },
+          "evidence": {
+            "status": "live",
+            "query": "Federal Register | CPSC | Rule | Safety Standard Mandating ASTM F963 for Toys",
+            "source": "Federal Register · U.S. Consumer Product Safety Commission",
+            "title": "Safety Standard Mandating ASTM F963 for Toys",
+            "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-18/pdf/2024-00741.pdf",
+            "published_at": "2024-01-18",
+            "period": "",
+            "retrieved_at": "2026-11-28T09:35:35+00:00",
+            "quote": "In accordance with those procedures, the Consumer Product Safety Commission (CPSC or Commission) has allowed the revised standard, ASTM F963-23, to become the mandatory toy standard.",
+            "conclusion": "CPSC 在该公告中将 ASTM F963-23 列为强制玩具标准。复核时先确认产品适用范围、年龄标示和对应测试资料。",
+            "time_basis": "公开规则自发布日期可查，查询只使用法规名称。该文书说明发布时的要求，商品适用性及后续修订需另行核实。",
+            "checked_at": "2026-11-28T09:35:33+00:00",
+            "error": "",
+            "query_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=Safety+Standard+Mandating+ASTM+F963+for+Toys&conditions%5Bagencies%5D%5B%5D=consumer-product-safety-commission&conditions%5Btype%5D%5B%5D=RULE&per_page=20",
+            "locator": "Federal Register 2024-00741, Summary",
+            "source_api": "https://www.federalregister.gov/api/v1/documents/2024-00741.json",
+            "source_sha256": "4d4e9b2eac26bc95ae7113a72f5d6e2fa052e8405711dee7573d73e1ad5e772a"
+          },
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "驳回",
+        "reason": "按 ASTM F963-23 与 R04 标题违规，先驳回补件",
+        "time": "2026-11-28T09:35:57+00:00",
+        "initial_decision": "放行",
+        "overridden": true,
+        "evidence_seq": 1,
+        "without_evidence_decision": "放行"
+      },
+      "history_comparison": {
+        "baseline_score": "0.2795",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.686；在售规模带=b04 贡献+0.446；关注规模带=b00 贡献-0.246",
+        "human_verdict": "驳回",
+        "human_note": "驳回：标题违规词问题（参考标准码 R04）",
+        "tier": "S",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "313042a47246a59586a712f3",
+      "market": "美国",
+      "created_at": "2026-11-28T09:36:41+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-004588",
+        "title": "商品资料待补",
+        "market_category": "",
+        "batch": "B04",
+        "category": "未填写",
+        "decision": "驳回",
+        "summary": "代价加权动作分 0.022，未超过 0.5 的放行阈值。五档模型估计 S/A 合计概率为 1.3%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "未填写",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "缺失",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "缺失",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.0217",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 14 件，其中 0 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.02166239997186351
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T09:36:43+00:00",
+          "question": "能跟更贵款比质量吗？",
+          "answer": {
+            "topic": "quality_comparison",
+            "answer": "本款缺少站内参考价，无法判断哪些历史商品更贵。 题包缺少两款在相同条件下的检测结果。若放行取决于质量更好，需先核样。",
+            "recommendation": "待核",
+            "facts": [
+              {
+                "label": "本款参考价",
+                "value": "缺失",
+                "source": "train.csv · price"
+              },
+              {
+                "label": "同叶类历史有效价",
+                "value": "4 件",
+                "source": "train.csv · 同叶类、严格前批、按所选属性筛选后有参考价的商品"
+              },
+              {
+                "label": "价格异常定义",
+                "value": "同类目同属性价格显著偏离，疑似标错或引流",
+                "source": "audit_reason_dict.csv · R06"
+              }
+            ],
+            "limits": [],
+            "selected_attributes": [],
+            "comparison": null
+          },
+          "evidence": null,
+          "cites_turn": null
+        },
+        {
+          "seq": 2,
+          "time": "2026-11-28T09:36:58+00:00",
+          "question": "这个价格偏高吗？",
+          "answer": {
+            "topic": "price",
+            "answer": "本款参考价或更早的同叶类报价缺失，暂时无法判断其价格位置。",
+            "recommendation": "驳回",
+            "facts": [
+              {
+                "label": "本款参考价",
+                "value": "缺失",
+                "source": "train.csv · price"
+              },
+              {
+                "label": "同叶类历史有效价",
+                "value": "4 件",
+                "source": "train.csv · 同叶类、严格前批、按所选属性筛选后有参考价的商品"
+              },
+              {
+                "label": "价格异常定义",
+                "value": "同类目同属性价格显著偏离，疑似标错或引流",
+                "source": "audit_reason_dict.csv · R06"
+              }
+            ],
+            "limits": [
+              "同一叶类可包含不同属性、数量和规格；相对价位不足以认定标错。"
+            ],
+            "available_attributes": [],
+            "selected_attributes": [],
+            "distribution": null,
+            "can_compare_quality": false
+          },
+          "evidence": null,
+          "cites_turn": null
+        },
+        {
+          "seq": 3,
+          "time": "2026-11-28T09:37:03+00:00",
+          "question": "能跟更贵款比质量吗？",
+          "answer": {
+            "topic": "quality_comparison",
+            "answer": "本款缺少站内参考价，无法判断哪些历史商品更贵。 题包缺少两款在相同条件下的检测结果。若放行取决于质量更好，需先核样。",
+            "recommendation": "待核",
+            "facts": [
+              {
+                "label": "本款参考价",
+                "value": "缺失",
+                "source": "train.csv · price"
+              },
+              {
+                "label": "同叶类历史有效价",
+                "value": "4 件",
+                "source": "train.csv · 同叶类、严格前批、按所选属性筛选后有参考价的商品"
+              },
+              {
+                "label": "价格异常定义",
+                "value": "同类目同属性价格显著偏离，疑似标错或引流",
+                "source": "audit_reason_dict.csv · R06"
+              }
+            ],
+            "limits": [],
+            "selected_attributes": [],
+            "comparison": null
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "驳回",
+        "reason": "规则未命中本品适用范围，属性与近期需求匹配，撤销驳回",
+        "time": "2026-11-28T09:37:08+00:00",
+        "initial_decision": "驳回",
+        "overridden": false,
+        "evidence_seq": null,
+        "without_evidence_decision": null
+      },
+      "history_comparison": {
+        "baseline_score": "0.0239",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=US 贡献-1.488；关注规模带=b00 贡献-0.440；在售规模带=b00 贡献+0.295",
+        "human_verdict": "驳回",
+        "human_note": "驳回：图片规格问题（参考标准码 R02）",
+        "tier": "D",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "bc9aff6fc616e1966bf37ed7",
+      "market": "美国",
+      "created_at": "2026-11-28T09:39:48+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-021884",
+        "title": "连裤袜",
+        "market_category": "apparel",
+        "batch": "B05",
+        "category": "Kids",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.862，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 30.9%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "这个风格在目标市场最近有多热？",
+          "服装面料要核对哪些市场规则？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Kids",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "7-9Y；连裤袜；双；织物；其他(非运输敏感品)；多色；聚酯纤维(涤纶)；Vintage复古；纯色；针织；女童",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "30.4",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.8619",
+            "source": "复核实验/items.json · B05 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 16 件，其中 10 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.8618889394800993
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T09:40:19+00:00",
+          "question": "这家店的评分可信吗？",
+          "answer": {
+            "topic": "shop",
+            "answer": "这家店在该批之前有 1 件历史样本。评分带反映店铺整体，单凭它调整本款放行动作依据不足。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "上架日店铺评分带",
+                "value": "4.5-5.0",
+                "source": "train.csv · score_band，上架日快照"
+              },
+              {
+                "label": "该批之前店铺样本",
+                "value": "1 件",
+                "source": "shop_hist_monthly.csv · cum_sku"
+              },
+              {
+                "label": "历史 S/A 比例带",
+                "value": "00-05%",
+                "source": "shop_hist_monthly.csv · hit_rate_band"
+              }
+            ],
+            "limits": [
+              "题包没有评分条数、评分者分布或本款上架后的评价。"
+            ]
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "放行",
+        "reason": "代价加权动作分 0.862，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 30.9%。",
+        "time": "2026-11-28T09:40:44+00:00",
+        "initial_decision": "放行",
+        "overridden": false,
+        "evidence_seq": null,
+        "without_evidence_decision": null,
+        "adopted": true
+      },
+      "history_comparison": {
+        "baseline_score": "0.4167",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.591；在售规模带=b09 贡献-0.285；属性条数=48 贡献+0.263",
+        "human_verdict": "放行",
+        "human_note": "复核后放行：机审判低，实物与近期需求匹配",
+        "tier": "A",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "a6c0d801bbcad6f1ca572887",
+      "market": "美国",
+      "created_at": "2026-11-28T09:40:59+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-003183",
+        "title": "解压玩具",
+        "market_category": "toys",
+        "batch": "B04",
+        "category": "Toys & Games",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.671，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 21.4%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "目标市场的玩具规则会改变建议吗？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Toys & Games",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "解压玩具；件；TPR(热塑性橡胶材料)；含膏状；多色",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "3.86",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.6706",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 370 件，其中 72 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.6705916333334401
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T09:41:21+00:00",
+          "question": "这家店的评分可信吗？",
+          "answer": {
+            "topic": "shop",
+            "answer": "这家店在该批之前有 9 件历史样本。评分带反映店铺整体，单凭它调整本款放行动作依据不足。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "上架日店铺评分带",
+                "value": "4.0-4.5",
+                "source": "train.csv · score_band，上架日快照"
+              },
+              {
+                "label": "该批之前店铺样本",
+                "value": "9 件",
+                "source": "shop_hist_monthly.csv · cum_sku"
+              },
+              {
+                "label": "历史 S/A 比例带",
+                "value": "10-15%",
+                "source": "shop_hist_monthly.csv · hit_rate_band"
+              }
+            ],
+            "limits": [
+              "题包没有评分条数、评分者分布或本款上架后的评价。"
+            ]
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "放行",
+        "reason": "代价加权动作分 0.671，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 21.4%。",
+        "time": "2026-11-28T09:41:24+00:00",
+        "initial_decision": "放行",
+        "overridden": false,
+        "evidence_seq": null,
+        "without_evidence_decision": null,
+        "adopted": true
+      },
+      "history_comparison": {
+        "baseline_score": "0.2869",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.440；属性种类=6 贡献+0.122；关注规模带=b07 贡献+0.107",
+        "human_verdict": "放行",
+        "human_note": "复核后放行：机审判低，实物与近期需求匹配",
+        "tier": "S",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "aff76d4036a1a4ae7e5d8f8d",
+      "market": "美国",
+      "created_at": "2026-11-28T09:41:36+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-006506",
+        "title": "解压玩具",
+        "market_category": "toys",
+        "batch": "B04",
+        "category": "Toys & Games",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.712，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 20.7%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "目标市场的玩具规则会改变建议吗？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Toys & Games",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "均码；解压玩具；件；TPR(热塑性橡胶材料)；其他(非运输敏感品)；多色；腈纶",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "12.03",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.7118",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 370 件，其中 72 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.7117553645835645
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T09:41:42+00:00",
+          "question": "这家店的评分可信吗？",
+          "answer": {
+            "topic": "shop",
+            "answer": "这家店在该批之前有 3 件历史样本。评分带反映店铺整体，单凭它调整本款放行动作依据不足。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "上架日店铺评分带",
+                "value": "3.5-4.0",
+                "source": "train.csv · score_band，上架日快照"
+              },
+              {
+                "label": "该批之前店铺样本",
+                "value": "3 件",
+                "source": "shop_hist_monthly.csv · cum_sku"
+              },
+              {
+                "label": "历史 S/A 比例带",
+                "value": "00-05%",
+                "source": "shop_hist_monthly.csv · hit_rate_band"
+              }
+            ],
+            "limits": [
+              "题包没有评分条数、评分者分布或本款上架后的评价。"
+            ]
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "放行",
+        "reason": "代价加权动作分 0.712，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 20.7%。",
+        "time": "2026-11-28T09:41:44+00:00",
+        "initial_decision": "放行",
+        "overridden": false,
+        "evidence_seq": null,
+        "without_evidence_decision": null,
+        "adopted": true
+      },
+      "history_comparison": {
+        "baseline_score": "0.3155",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.688；在售规模带=b06 贡献+0.274；关注规模带=b02 贡献-0.167",
+        "human_verdict": "放行",
+        "human_note": "复核后放行：机审判低，实物与近期需求匹配",
+        "tier": "A",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "0dc8513d767de419211fadc2",
+      "market": "美国",
+      "created_at": "2026-11-28T09:41:57+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-013365",
+        "title": "解压玩具",
+        "market_category": "toys",
+        "batch": "B04",
+        "category": "Toys & Games",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.525，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 17.2%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "目标市场的玩具规则会改变建议吗？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Toys & Games",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "C；解压玩具；件；TPR(热塑性橡胶材料)；其他(非运输敏感品)；多色；腈纶",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "缺失",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.5247",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 370 件，其中 72 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.5246944306858105
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T09:42:03+00:00",
+          "question": "这家店的评分可信吗？",
+          "answer": {
+            "topic": "shop",
+            "answer": "这家店在该批之前有 10 件历史样本。评分带反映店铺整体，单凭它调整本款放行动作依据不足。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "上架日店铺评分带",
+                "value": "4.5-5.0",
+                "source": "train.csv · score_band，上架日快照"
+              },
+              {
+                "label": "该批之前店铺样本",
+                "value": "10 件",
+                "source": "shop_hist_monthly.csv · cum_sku"
+              },
+              {
+                "label": "历史 S/A 比例带",
+                "value": "00-05%",
+                "source": "shop_hist_monthly.csv · hit_rate_band"
+              }
+            ],
+            "limits": [
+              "题包没有评分条数、评分者分布或本款上架后的评价。"
+            ]
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "放行",
+        "reason": "代价加权动作分 0.525，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 17.2%。",
+        "time": "2026-11-28T09:42:06+00:00",
+        "initial_decision": "放行",
+        "overridden": false,
+        "evidence_seq": null,
+        "without_evidence_decision": null,
+        "adopted": true
+      },
+      "history_comparison": {
+        "baseline_score": "0.2881",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.599；在售规模带=b03 贡献+0.446；店铺历史爆款率=00-05% 贡献-0.176",
+        "human_verdict": "放行",
+        "human_note": "复核后放行：复核升级：属性组合契合当季趋势",
+        "tier": "A",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "489d98b38388c90d2f4375aa",
+      "market": "美国",
+      "created_at": "2026-11-28T09:42:06+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-018573",
+        "title": "解压玩具",
+        "market_category": "toys",
+        "batch": "B04",
+        "category": "Toys & Games",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.709，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 16.9%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "目标市场的玩具规则会改变建议吗？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Toys & Games",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "均码；解压玩具；件；TPR(热塑性橡胶材料)；其他(非运输敏感品)；多色",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "19.0",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.7088",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 106 件，其中 27 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.7087824246670327
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T09:42:32+00:00",
+          "question": "这家店的评分可信吗？",
+          "answer": {
+            "topic": "shop",
+            "answer": "这家店在该批之前有 9 件历史样本。评分带反映店铺整体，单凭它调整本款放行动作依据不足。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "上架日店铺评分带",
+                "value": "4.5-5.0",
+                "source": "train.csv · score_band，上架日快照"
+              },
+              {
+                "label": "该批之前店铺样本",
+                "value": "9 件",
+                "source": "shop_hist_monthly.csv · cum_sku"
+              },
+              {
+                "label": "历史 S/A 比例带",
+                "value": "00-05%",
+                "source": "shop_hist_monthly.csv · hit_rate_band"
+              }
+            ],
+            "limits": [
+              "题包没有评分条数、评分者分布或本款上架后的评价。"
+            ]
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "放行",
+        "reason": "代价加权动作分 0.709，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 16.9%。",
+        "time": "2026-11-28T09:42:34+00:00",
+        "initial_decision": "放行",
+        "overridden": false,
+        "evidence_seq": null,
+        "without_evidence_decision": null,
+        "adopted": true
+      },
+      "history_comparison": {
+        "baseline_score": "0.1708",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.558；店铺历史爆款率=00-05% 贡献-0.215；在售规模带=b02 贡献+0.162",
+        "human_verdict": "放行",
+        "human_note": "复核后放行：机审判低，实物与近期需求匹配",
+        "tier": "A",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "6ac48367bb38f57c5d8de6f3",
+      "market": "美国",
+      "created_at": "2026-11-28T09:42:50+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-000972",
+        "title": "解压玩具",
+        "market_category": "toys",
+        "batch": "B05",
+        "category": "Toys & Games",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.771，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 35.1%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "目标市场的玩具规则会改变建议吗？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Toys & Games",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "均码；解压玩具；件；TPR(热塑性橡胶材料)；其他(非运输敏感品)；多色；PU",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "3.0",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.7706",
+            "source": "复核实验/items.json · B05 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 501 件，其中 123 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.7705639345257884
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T09:42:58+00:00",
+          "question": "这家店的评分可信吗？",
+          "answer": {
+            "topic": "shop",
+            "answer": "这家店在该批之前有 10 件历史样本。评分带反映店铺整体，单凭它调整本款放行动作依据不足。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "上架日店铺评分带",
+                "value": "4.0-4.5",
+                "source": "train.csv · score_band，上架日快照"
+              },
+              {
+                "label": "该批之前店铺样本",
+                "value": "10 件",
+                "source": "shop_hist_monthly.csv · cum_sku"
+              },
+              {
+                "label": "历史 S/A 比例带",
+                "value": "20-25%",
+                "source": "shop_hist_monthly.csv · hit_rate_band"
+              }
+            ],
+            "limits": [
+              "题包没有评分条数、评分者分布或本款上架后的评价。"
+            ]
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "放行",
+        "reason": "代价加权动作分 0.771，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 35.1%。",
+        "time": "2026-11-28T09:43:01+00:00",
+        "initial_decision": "放行",
+        "overridden": false,
+        "evidence_seq": null,
+        "without_evidence_decision": null,
+        "adopted": true
+      },
+      "history_comparison": {
+        "baseline_score": "0.3645",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.515；关注规模带=b06 贡献+0.128；属性种类=8 贡献+0.125",
+        "human_verdict": "放行",
+        "human_note": "复核后放行：复核升级：属性组合契合当季趋势",
+        "tier": "A",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "f396cc657f7325f535441264",
+      "market": "美国",
+      "created_at": "2026-11-28T09:43:11+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-017119",
+        "title": "解压玩具",
+        "market_category": "toys",
+        "batch": "B05",
+        "category": "Toys & Games",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.781，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 31.3%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "目标市场的玩具规则会改变建议吗？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Toys & Games",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "解压玩具；件；TPE；其他(非运输敏感品)；多色",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "9.0",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.7814",
+            "source": "复核实验/items.json · B05 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 1 件，其中 0 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.7813800261004022
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T09:43:18+00:00",
+          "question": "这家店的评分可信吗？",
+          "answer": {
+            "topic": "shop",
+            "answer": "这家店没有可用的前批商品样本。评分带反映店铺整体，单凭它调整本款放行动作依据不足。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "上架日店铺评分带",
+                "value": "4.0-4.5",
+                "source": "train.csv · score_band，上架日快照"
+              },
+              {
+                "label": "该批之前店铺样本",
+                "value": "0 件",
+                "source": "shop_hist_monthly.csv · cum_sku"
+              },
+              {
+                "label": "历史 S/A 比例带",
+                "value": "无历史",
+                "source": "shop_hist_monthly.csv · hit_rate_band"
+              }
+            ],
+            "limits": [
+              "题包没有评分条数、评分者分布或本款上架后的评价。"
+            ]
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "放行",
+        "reason": "代价加权动作分 0.781，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 31.3%。",
+        "time": "2026-11-28T09:43:21+00:00",
+        "initial_decision": "放行",
+        "overridden": false,
+        "evidence_seq": null,
+        "without_evidence_decision": null,
+        "adopted": true
+      },
+      "history_comparison": {
+        "baseline_score": "0.3053",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.611；关注规模带=b06 贡献+0.178；属性种类=6 贡献+0.129",
+        "human_verdict": "放行",
+        "human_note": "复核后放行：机审漏判，同店铺近期有稳定动销",
+        "tier": "S",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "ff81c33e7e9cf2bdd3ab159f",
+      "market": "美国",
+      "created_at": "2026-11-28T09:43:47+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-022361",
+        "title": "人造花",
+        "market_category": "home_furnishings",
+        "batch": "B04",
+        "category": "Home & Living",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.745，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 23.7%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "这个风格在目标市场最近有多热？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Home & Living",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "均码；人造花；件；聚酯纤维(涤纶)；其他(非运输敏感品)；红色；无次要材质；否；无",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "11.09",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.7449",
+            "source": "复核实验/items.json · B04 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 43 件，其中 9 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.7448644453707126
+      },
+      "turns": [
+        {
+          "seq": 1,
+          "time": "2026-11-28T09:43:53+00:00",
+          "question": "这家店的评分可信吗？",
+          "answer": {
+            "topic": "shop",
+            "answer": "这家店在该批之前有 5 件历史样本。评分带反映店铺整体，单凭它调整本款放行动作依据不足。",
+            "recommendation": "放行",
+            "facts": [
+              {
+                "label": "上架日店铺评分带",
+                "value": "4.5-5.0",
+                "source": "train.csv · score_band，上架日快照"
+              },
+              {
+                "label": "该批之前店铺样本",
+                "value": "5 件",
+                "source": "shop_hist_monthly.csv · cum_sku"
+              },
+              {
+                "label": "历史 S/A 比例带",
+                "value": "20-25%",
+                "source": "shop_hist_monthly.csv · hit_rate_band"
+              }
+            ],
+            "limits": [
+              "题包没有评分条数、评分者分布或本款上架后的评价。"
+            ]
+          },
+          "evidence": null,
+          "cites_turn": null
+        }
+      ],
+      "decision": {
+        "decision": "放行",
+        "reason": "代价加权动作分 0.745，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 23.7%。",
+        "time": "2026-11-28T09:43:54+00:00",
+        "initial_decision": "放行",
+        "overridden": false,
+        "evidence_seq": null,
+        "without_evidence_decision": null,
+        "adopted": true
+      },
+      "history_comparison": {
+        "baseline_score": "0.2455",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.477；在售规模带=b06 贡献+0.263；关注规模带=b06 贡献+0.185",
+        "human_verdict": "放行",
+        "human_note": "复核后放行：机审漏判，同店铺近期有稳定动销",
+        "tier": "S",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "8483299300376300b2b04b6c",
+      "market": "美国",
+      "created_at": "2026-11-28T10:10:28+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-013217",
+        "title": "发夹",
+        "market_category": "",
+        "batch": "B05",
+        "category": "Apparel Accessories",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.622，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 23.0%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Apparel Accessories",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "发夹；件；铁合金；节日；其他(非运输敏感品)；多色；聚酯纤维(涤纶)；否；米色；Casual休闲；Vintage复古；蝴蝶结；梭织；无型号；女童",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "缺失",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.6222",
+            "source": "复核实验/items.json · B05 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 163 件，其中 62 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.6222426378573547
+      },
+      "turns": [],
+      "decision": {
+        "decision": "放行",
+        "reason": "代价加权动作分 0.622，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 23.0%。",
+        "time": "2026-11-28T10:10:29+00:00",
+        "initial_decision": "放行",
+        "overridden": false,
+        "evidence_seq": null,
+        "without_evidence_decision": null,
+        "adopted": true
+      },
+      "history_comparison": {
+        "baseline_score": "0.2067",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.410；类目组=CG10 贡献+0.235；关注规模带=b09 贡献+0.224",
+        "human_verdict": "驳回",
+        "human_note": "驳回：资质缺失问题（参考标准码 R07）",
+        "tier": "B",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    },
+    {
+      "id": "45967fed0ccac1c9ec1b11dd",
+      "market": "美国",
+      "created_at": "2026-11-28T10:10:29+00:00",
+      "run_kind": "interactive",
+      "card": {
+        "item_id": "H-009731",
+        "title": "围巾",
+        "market_category": "",
+        "batch": "B05",
+        "category": "Apparel Accessories",
+        "decision": "放行",
+        "summary": "代价加权动作分 0.545，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 21.8%。",
+        "topic_suggestions": [
+          "为什么建议这个动作？",
+          "按重复铺货再看一遍",
+          "这家店的评分可信吗？",
+          "这个价格偏高吗？"
+        ],
+        "facts": [
+          {
+            "label": "主营类目",
+            "value": "Apparel Accessories",
+            "source": "train.csv · shop_main_cate（店铺主营）"
+          },
+          {
+            "label": "商家填写属性",
+            "value": "围巾；件；聚酯纤维(涤纶)；其他(非运输敏感品)；棕色；淡紫荷花油画；Casual休闲；油画；梭织；秋/冬；长方形款",
+            "source": "train.csv · attr_vals"
+          },
+          {
+            "label": "站内参考价",
+            "value": "缺失",
+            "source": "train.csv · price"
+          },
+          {
+            "label": "代价加权动作分",
+            "value": "0.5453",
+            "source": "复核实验/items.json · B05 时间外预测 · model.allow_probability"
+          },
+          {
+            "label": "早批同叶类、同模式样本",
+            "value": "共 83 件，其中 20 件 S/A",
+            "source": "train.csv · cate_code、fulfillment_mode、listing_batch、tier（仅更早批次的已结算样本）"
+          }
+        ],
+        "action_score": 0.5452876763787863
+      },
+      "turns": [],
+      "decision": {
+        "decision": "放行",
+        "reason": "代价加权动作分 0.545，高于 0.5 的放行阈值。五档模型估计 S/A 合计概率为 21.8%。",
+        "time": "2026-11-28T10:10:30+00:00",
+        "initial_decision": "放行",
+        "overridden": false,
+        "evidence_seq": null,
+        "without_evidence_decision": null,
+        "adopted": true
+      },
+      "history_comparison": {
+        "baseline_score": "0.153",
+        "baseline_verdict": "驳回",
+        "baseline_reasons": "供应商地区=CN 贡献+0.357；在售规模带=b09 贡献-0.270；店铺历史爆款率=50-55% 贡献+0.209",
+        "human_verdict": "驳回",
+        "human_note": "驳回：素材完整性问题（参考标准码 R01）",
+        "tier": "C",
+        "source": "baseline_scores.csv · score/verdict/top3_reasons；human_review_sample.csv · human_verdict/human_note；train.csv · tier",
+        "notes": "官方练习基线拟合了全训练集。这里展示收录的历史人审与真实档位；这名历史审核员当时没有使用本助手。"
+      }
+    }
+  ]
+}
